@@ -25,7 +25,10 @@ export const en = {
     madinah: 'Madinah Ziyarat',
     taif: 'Taif Ziyarat',
   },
-  nav: { label: 'Main navigation', book: 'Book your ride', prices: 'Routes & prices', vehicles: 'Vehicles', faq: 'FAQ' },
+  nav: {
+    label: 'Main navigation', menu: 'Menu', openMenu: 'Open menu', closeMenu: 'Close menu',
+    book: 'Book your ride', prices: 'Routes & prices', vehicles: 'Vehicles', faq: 'FAQ',
+  },
   categories: {
     intercity: 'Intercity transfers',
     ziyarat: 'Ziyarat trips',

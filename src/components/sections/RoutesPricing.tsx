@@ -11,7 +11,7 @@ export function RoutesPricing({ content }: { content: typeof en }) {
   const { pricing } = content
 
   return (
-    <section id="routes" aria-labelledby="routes-title" className="border-y border-line bg-white py-section">
+    <section id="routes" tabIndex={-1} aria-labelledby="routes-title" className="border-y border-line bg-white py-section">
       <div className={sectionWidth}>
         <SectionHeading id="routes-title" title={pricing.title} description={pricing.description} />
         <fieldset>

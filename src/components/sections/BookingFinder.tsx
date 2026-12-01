@@ -17,7 +17,7 @@ export function BookingFinder({ content }: { content: typeof en }) {
   const { finder } = content
 
   return (
-    <section id="book" aria-labelledby="book-title" className={sectionWidth}>
+    <section id="book" tabIndex={-1} aria-labelledby="book-title" className={sectionWidth}>
       <div className="rounded-panel bg-brand px-5 py-7 text-white [--focus-color:white] sm:px-8 sm:py-9">
         <h2 id="book-title" className="text-2xl font-semibold leading-tight sm:text-3xl">{finder.title}</h2>
         <p className="mt-2 text-white/90">{finder.description}</p>

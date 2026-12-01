@@ -10,7 +10,7 @@ export function FAQ({ content }: { content: typeof en }) {
   }
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className={`${sectionWidth} py-section`}>
+    <section id="faq" tabIndex={-1} aria-labelledby="faq-title" className={`${sectionWidth} py-section`}>
       <div className="mx-auto max-w-3xl">
         <SectionHeading id="faq-title" title={content.faqTitle} />
         <div className="divide-y divide-line border-y border-line">

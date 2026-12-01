@@ -27,7 +27,10 @@ export const ar: typeof en = {
     madinah: 'زيارات المدينة المنورة',
     taif: 'زيارات الطائف',
   },
-  nav: { label: 'التنقل الرئيسي', book: 'احجز رحلتك', prices: 'المسارات والأسعار', vehicles: 'المركبات', faq: 'الأسئلة الشائعة' },
+  nav: {
+    label: 'التنقل الرئيسي', menu: 'القائمة', openMenu: 'افتح القائمة', closeMenu: 'أغلق القائمة',
+    book: 'احجز رحلتك', prices: 'المسارات والأسعار', vehicles: 'المركبات', faq: 'الأسئلة الشائعة',
+  },
   categories: {
     intercity: 'نقل بين المدن',
     ziyarat: 'رحلات الزيارات',

@@ -25,7 +25,7 @@ export function WhyChooseUs({ content }: Props) {
 
 export function Vehicles({ content }: Props) {
   return (
-    <section id="vehicles" aria-labelledby="fleet-title" className={`${sectionWidth} py-section`}>
+    <section id="vehicles" tabIndex={-1} aria-labelledby="fleet-title" className={`${sectionWidth} py-section`}>
       <SectionHeading id="fleet-title" title={content.fleet.title} />
       <ul className="grid gap-4 sm:grid-cols-2">
         {vehicleIds.map(id => (
