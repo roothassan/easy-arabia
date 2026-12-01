@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #07513d;
+  --color-brand-hover: #063d2e;
+  --color-gold: #ba9148;
+  --color-surface: #faf8f2;
+  --color-ink: #252824;
+  --color-muted: #58645e;
+  --color-line: #dbdfd8;
+  --font-sans: system-ui, sans-serif;
+  --font-arabic: Tahoma, Arial, sans-serif;
+  --container-page: 72rem;
+  --spacing-section: 4rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.875rem;
+}
+
+html[lang="ar"] {
+  font-family: var(--font-arabic);
+}
+
+body {
+  line-height: 1.6;
+}
+
+:where(a, button, select, summary):focus-visible {
+  outline: 2px solid var(--focus-color, var(--color-brand));
+  outline-offset: 3px;
+}
