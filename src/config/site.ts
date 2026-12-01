@@ -8,6 +8,6 @@ export const site = {
   },
   social: {
     instagram: 'https://www.instagram.com/easyarabiatravel?vrfl=MXc1YXgxNnpzbDc2eQ%3D%3D&utm_source=qr',
-    facebook: '',
+    facebook: 'https://www.facebook.com/easyarabiatravel/?rdid=sbbwnzQgv8qo87Pl',
   },
 }

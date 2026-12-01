@@ -2,6 +2,7 @@ import { site } from '../../config/site'
 import type { en } from '../../i18n/en'
 import { whatsappLink } from '../../lib/whatsapp'
 import { sectionWidth } from '../ui/SectionHeading'
+import { SocialIcon } from '../ui/SocialIcon'
 import { BrandLink } from './BrandLink'
 
 const linkStyles = 'inline-flex min-h-11 items-center text-white/90 underline-offset-4 hover:text-white hover:underline'
@@ -17,9 +18,10 @@ export function Footer({ home, content }: { home: string; content: typeof en }) 
     { href: '#faq', label: nav.faq },
   ]
   const socialLinks = [
-    { href: site.social.instagram, label: footer.instagram },
-    { href: site.social.facebook, label: footer.facebook },
-  ].filter(({ href }) => href)
+    { platform: 'instagram', href: site.social.instagram, label: footer.instagram },
+    { platform: 'facebook', href: site.social.facebook, label: footer.facebook },
+  ] as const
+  const configuredSocialLinks = socialLinks.filter(({ href }) => href)
 
   return (
     <footer className="bg-brand text-white [--focus-color:white]">
@@ -47,18 +49,30 @@ export function Footer({ home, content }: { home: string; content: typeof en }) 
               <address className="mt-2 text-sm not-italic">
                 <ul>
                   {email && <li><a href={`mailto:${email}`} className={linkStyles}><bdi dir="ltr" className="wrap-anywhere">{email}</bdi></a></li>}
-                  {chatLink && <li><a href={chatLink} className={linkStyles}>{content.chatOnWhatsApp}</a></li>}
+                  {chatLink && (
+                    <li>
+                      <a href={chatLink} className={`${linkStyles} gap-2`}>
+                        <SocialIcon platform="whatsapp" />
+                        {content.chatOnWhatsApp}
+                      </a>
+                    </li>
+                  )}
                   {phone && <li><a href={`tel:${phone}`} className={linkStyles}><bdi dir="ltr">{phone}</bdi></a></li>}
                 </ul>
               </address>
             </div>
           )}
-          {socialLinks.length > 0 && (
+          {configuredSocialLinks.length > 0 && (
             <div>
               <h2 className="font-semibold">{footer.social}</h2>
               <ul className="mt-2 text-sm">
-                {socialLinks.map(({ href, label }) => (
-                  <li key={href}><a href={href} className={linkStyles}>{label}</a></li>
+                {configuredSocialLinks.map(({ platform, href, label }) => (
+                  <li key={platform}>
+                    <a href={href} className={`${linkStyles} gap-2`}>
+                      <SocialIcon platform={platform} />
+                      {label}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>
